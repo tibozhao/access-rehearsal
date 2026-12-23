@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Rehearse an event's accessibility journey before guests arrive.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%23e8e8ed'/%3E%3Cpath d='M12 34V23h13V13h11' fill='none' stroke='%231d1d1f' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <title>Access Rehearsal — Plan the whole journey</title>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#rehearsal">Skip to the rehearsal</a>
+  <header class="hero">
+    <div class="wrap">
+      <div class="masthead">
+        <div class="brand">
+          <svg width="33" height="33" viewBox="0 0 36 36" aria-hidden="true">
+            <rect width="36" height="36" rx="10" fill="#e8e8ed"/>
+            <path d="M9 26v-8h10v-8h8" fill="none" stroke="#1d1d1f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="9" cy="26" r="2.4" fill="#1d1d1f"/>
+            <circle cx="27" cy="10" r="2.4" fill="#1d1d1f"/>
+          </svg>
+          Access Rehearsal
+        </div>
+        <span class="track">Amplify Your Ideas · Social Good</span>
+      </div>
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow hero-eyebrow">Pre-event accessibility planning</p>
+          <h1>Rehearse the route.<br>Not just the room.</h1>
+          <p class="hero-copy">The lift is out. Can guests still reach check-in? Follow the whole journey from drop-off to exit, see where the trip stops, and move the service — not the guest — to restore it. Staff get a plan they can verify in person.</p>
+          <a class="button button-primary" href="#rehearsal">Start the rehearsal <span aria-hidden="true">›</span></a>
+        </div>
+        <aside class="venue-card" aria-label="Demo venue">
+          <p class="eyebrow">Demo venue</p>
+          <h2>Harbor Hall</h2>
+          <p>A fictional two-floor community venue. Today’s welcome desk starts upstairs.</p>
+          <dl class="venue-meta">
+            <div><dt>Floors</dt><dd>2</dd></div>
+            <div><dt>Itinerary</dt><dd>6 stops</dd></div>
+            <div><dt>Data</dt><dd>Fictional</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" id="rehearsal" tabindex="-1">
+    <noscript><p class="notice">Enable JavaScript to run the local route engine. The app does not need an internet connection.</p></noscript>
+    <section aria-labelledby="conditions-title" class="section">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow section-index">Set the conditions</p>
+          <h2 id="conditions-title">What’s true on event day?</h2>
+        </div>
+        <button class="button button-neutral" id="reset" type="button">Reset rehearsal</button>
+      </div>
+      <div class="rehearsal-intro">
+        <p class="demo-cue"><strong>60-second rehearsal:</strong> Tick “Lift unavailable” — Entrance → Check-in fails first. Move check-in to the Lobby — the step-free trip is restored while the lift stays out. Then mark the exit door Unverified — staff still have a door to check.</p>
+        <section class="rehearsal-cards" data-rehearsal-cards
+                 aria-labelledby="rehearsal-heading">
+          <h2 id="rehearsal-heading">Rehearsal cards</h2>
+          <p>Try the journey in order, then review the staff action sheet.</p>
+          <div class="rehearsal-cards__list">
+            <button type="button" class="rehearsal-card"
+                    data-rehearsal-card="working" aria-pressed="false" disabled>
+              <strong>A working journey</strong><span>Start with the lift available.</span>
+              <span class="rehearsal-card__selected" aria-hidden="true" hidden>Selected</span>
+            </button>
+            <button type="button" class="rehearsal-card"
+                    data-rehearsal-card="outage" aria-pressed="false" disabled>
+              <strong>The lift goes out</strong><span>See what breaks.</span>
+              <span class="rehearsal-card__selected" aria-hidden="true" hidden>Selected</span>
+            </button>
+            <button type="button" class="rehearsal-card"
+                    data-rehearsal-card="lobby" aria-pressed="false" disabled>
+              <strong>Move check-in to Lobby</strong><span>Restore the trip; verify the exit.</span>
+              <span class="rehearsal-card__selected" aria-hidden="true" hidden>Selected</span>
+            </button>
+          </div>
+          <button type="button" class="rehearsal-cards__reset"
+                  data-rehearsal-reset disabled>Reset rehearsal cards</button>
+          <p class="rehearsal-cards__status" data-rehearsal-status
+             role="status" aria-live="polite" aria-atomic="true"></p>
+        </section>
+      </div>
+      <div class="card conditions">
+        <div class="control">
+          <label for="profile">Guest profile</label>
+          <select id="profile" aria-describedby="profile-help">
+            <option value="step-free">Step-free</option>
+            <option value="low-vision">Low-vision friendly</option>
+            <option value="quiet">Quiet route</option>
+          </select>
+          <small id="profile-help">Uses only links recorded as step-free.</small>
+        </div>
+        <div class="control">
+          <span class="control-title" id="lift-title">Lift service</span>
+          <div class="check-control">
+            <input type="checkbox" id="lift-unavailable" aria-describedby="lift-help">
+            <label for="lift-unavailable">Lift unavailable</label>
+          </div>
+          <small id="lift-help">Removes lift-dependent links.</small>
+        </div>
+        <div class="control">
+          <label for="check-in">Check-in location</label>
+          <select id="check-in">
+            <option value="mezzanine">Mezzanine</option>
+            <option value="lobby">Lobby</option>
+          </select>
+          <small>Moves the itinerary stop, not the walls.</small>
+        </div>
+        <div class="control">
+          <label for="exit-door">Exit door</label>
+          <select id="exit-door">
+            <option value="confirmed">Confirmed</option>
+            <option value="unverified">Unverified</option>
+            <option value="blocked">Blocked</option>
+          </select>
+          <small>Changes the final outward link.</small>
+        </div>
+      </div>
+
+      <details class="card editor">
+        <summary>Directed link editor <span>Doors and temporary barriers</span></summary>
+        <p>Each arrow is one direction. Changes apply only to the selected link, even when a reverse link exists.</p>
+        <div class="editor-grid">
+          <div class="control">
+            <label for="link">Link</label>
+            <select id="link" aria-describedby="link-meta"></select>
+            <small id="link-meta"></small>
+          </div>
+          <div class="control">
+            <label for="link-status">Link / door status</label>
+            <select id="link-status">
+              <option value="confirmed">Confirmed</option>
+              <option value="unverified">Unverified</option>
+              <option value="blocked">Blocked</option>
+            </select>
+          </div>
+          <div class="control">
+            <label for="barrier-type">Temporary barrier</label>
+            <div class="inline-control">
+              <select id="barrier-type">
+                <option value="equipment">Equipment in the way</option>
+                <option value="queue">Queue blocks passage</option>
+                <option value="closure">Temporary closure</option>
+              </select>
+              <button class="button button-neutral" id="add-barrier" type="button">Add barrier</button>
+            </div>
+          </div>
+        </div>
+        <div id="barriers"></div>
+      </details>
+    </section>
+
+    <section aria-labelledby="journey-title" class="section">
+      <div class="section-head journey-head">
+        <div>
+          <p class="eyebrow section-index">Follow the journey</p>
+          <h2 id="journey-title">Can the guest finish the trip?</h2>
+        </div>
+        <div id="trip-badge"></div>
+      </div>
+      <p class="journey-summary" id="trip-summary"></p>
+      <p class="sr-only" id="live" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="journey-grid">
+        <figure class="card map-card">
+          <div class="map-head">
+            <div>
+              <p class="eyebrow">Harbor Hall schematic</p>
+              <h3>Floorplan</h3>
+            </div>
+            <div class="control map-control">
+              <label for="map-leg">Map view</label>
+              <select id="map-leg">
+                <option value="all">Reachable journey</option>
+                <option value="0">1. Arrival → Entrance</option>
+                <option value="1">2. Entrance → Check-in</option>
+                <option value="2">3. Check-in → Event room</option>
+                <option value="3">4. Event room → Restroom</option>
+                <option value="4">5. Restroom → Exit</option>
+              </select>
+            </div>
+          </div>
+          <div class="map-scroll" tabindex="0" role="region" aria-label="Scrollable floorplan">
+            <svg id="floorplan" viewBox="0 0 840 320" role="img" aria-labelledby="map-title map-desc">
+              <title id="map-title">Harbor Hall schematic floorplan</title>
+              <desc id="map-desc">Two simulated floors. Route details are also listed in the itinerary.</desc>
+              <rect class="floor" x="14" y="20" width="478" height="282" rx="17"/>
+              <rect class="floor floor-upper" x="510" y="20" width="316" height="282" rx="17"/>
+              <text class="floor-label" x="31" y="43">Ground floor</text>
+              <text class="floor-label" x="526" y="43">Mezzanine</text>
+              <g id="map-links"></g>
+              <g id="map-routes"></g>
+              <g id="map-nodes"></g>
+            </svg>
+          </div>
+          <figcaption>
+            <div class="legend">
+              <span><i class="legend-line legend-confirmed"></i> Confirmed route</span>
+              <span><i class="legend-line legend-conditional"></i> Conditional route</span>
+              <span><b class="legend-stop" aria-hidden="true">×</b> Failed leg starts here</span>
+            </div>
+            <p id="map-note"></p>
+            <small>Scroll horizontally if needed to see the whole floorplan. Not to scale. Individual leg views can show downstream paths in isolation.</small>
+          </figcaption>
+        </figure>
+        <section class="card itinerary" aria-labelledby="itinerary-title">
+          <p class="eyebrow">6 stops · 5 legs</p>
+          <h3 id="itinerary-title">Guest itinerary</h3>
+          <p class="start-stop" id="start-stop"></p>
+          <ol class="timeline" id="timeline"></ol>
+        </section>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="receipt-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow section-index">Compare the result</p>
+          <h2 id="receipt-title">Route receipt</h2>
+        </div>
+      </div>
+      <div class="card receipt-card">
+        <p class="receipt-summary" id="receipt-summary"></p>
+        <table>
+          <caption>Before: original venue. After: current edits. Both use the selected guest profile.</caption>
+          <thead><tr><th scope="col">What changed</th><th scope="col">Effect on trip</th><th scope="col">Staff action</th></tr></thead>
+          <tbody id="receipt"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section card print-plan" id="print-plan" aria-labelledby="checklist-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow section-index">Take it to the venue</p>
+          <h2 id="checklist-title">Staff walk-through checklist</h2>
+        </div>
+        <button class="button button-neutral" id="print" type="button">Print staff action sheet</button>
+      </div>
+      <p id="print-context"></p>
+      <ul class="checklist" id="checklist"></ul>
+      <p class="plan-note">Walk the route in its intended direction with event-day furniture and queues in place. This fictional rehearsal is not an accessibility certification or an evacuation plan.</p>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <strong>Access Rehearsal</strong>
+    <span>Local simulation · No data sent · No certification</span>
+  </footer>
+</body>
+</html>
