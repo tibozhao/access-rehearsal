@@ -6,9 +6,13 @@
 
 **Harbor Hall is fictional.** A confirmed result means the engine found a route under the entered conditions using links recorded as confirmed. It is not a finding about a real venue, accessibility certification, or an evacuation plan.
 
-The app runs as static HTML, CSS, and vanilla JavaScript, including offline from `file://`. All **15 automated tests** pass with `node --test engine.test.mjs`.
+The app runs as static HTML, CSS, and vanilla JavaScript, including offline from `file://`. All **32 automated tests** pass with `node --test engine.test.mjs roundtrip.test.mjs return-ui.test.mjs`.
 
 ![Access Rehearsal — rehearsing a step-free route when the lift is out](screenshot.png)
+
+### Return journey rehearsal
+
+Access Rehearsal can rehearse the way home as well as the outbound trip. In the fictional demo, the outbound leg is confirmed but the return is blocked, with the lift lobby shown as the last switch point. Details are labeled documented, assumption, or unknown; this is a deterministic demonstration, not live venue data. Try the hosted demo at [Access Rehearsal](https://main.d1jgwojy508694.amplifyapp.com/). To load the return preset, append `?return=demo` to the app URL. Invalid presets show a notice.
 
 ## Try the 90-second rehearsal
 

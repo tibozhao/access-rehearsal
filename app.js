@@ -1029,14 +1029,47 @@ function importStateJSON() {
     mountChecklistToolbar();
     setupRehearsalCards();
     reset();
+
+    if (returnModules) {
+      try {
+        const { roundtrip, returnUI } = returnModules;
+        const preset = returnUI.parseReturnPreset(location.search);
+        const section = byId("return-rehearsal");
+        const notice = byId("return-preset-notice");
+        if (preset.kind === "invalid") {
+          notice.textContent = "This rehearsal link is not available. Start a new rehearsal.";
+          notice.hidden = false;
+        } else {
+          const fixture = roundtrip.DEMO_ROUND_TRIP;
+          const result = roundtrip.evaluateRoundTrip(fixture);
+          section.innerHTML = returnUI.renderReturnSection(result, fixture);
+          section.hidden = false;
+          if (preset.kind === "demo") {
+            const heading = section.querySelector("#return-heading");
+            if (heading) { heading.setAttribute("tabindex", "-1"); heading.focus(); }
+          }
+        }
+      } catch (error) {
+        byId("return-rehearsal").hidden = true;
+        console.warn("Return rehearsal could not be loaded", error);
+      }
+    }
   }
 
-  // Static hosting uses the exported module. Direct file opening uses the
-  // identical factory in this classic script, with no fetch or module loader.
+  let returnModules = null;
+  // Static hosting uses exported modules. Direct file opening uses the
+  // identical engine factory in this classic script.
   if (location.protocol === "file:") {
     start(createEngine());
   } else {
-    import("./engine.js").then(start).catch(error => {
+    Promise.all([
+      import("./engine.js"),
+      Promise.all([import("./roundtrip.js"), import("./return-ui.js")])
+        .catch(error => { console.warn("Return rehearsal modules could not be loaded", error); return null; })
+    ]).then(([engine, modules]) => {
+      if (modules) returnModules = { roundtrip: modules[0], returnUI: modules[1] };
+      start(engine);
+    }).catch(error => {
       console.error("Access Rehearsal could not start", error);
       const notice = element("p", "The rehearsal could not start. Check that all app files were published together, then reload.", "notice");
       notice.setAttribute("role", "alert");

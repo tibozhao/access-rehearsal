@@ -632,3 +632,12 @@ tbody th { font-weight: 650; }
     break-inside: avoid;
   }
 }
+
+.return-rehearsal {
+  margin-block: 1.5rem;
+  padding: 1.25rem;
+  color: #1d1d1f;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.16);
+  border-radius: 8px;
+}
